@@ -1943,6 +1943,32 @@
   .communityPage > .columns .roleCard p { margin: 0; color: var(--text-secondary); font-size: .82rem; line-height: 1.75; }
   .createForm .roleCard { display: flex; min-height: 96px; padding: 17px; border-radius: 18px; background: var(--bg-primary); color: var(--text-primary); cursor: pointer; }
   .createForm .roleCardActive { border-color: var(--gold); background: linear-gradient(145deg, rgba(255,215,0,.11), var(--bg-primary) 78%); }
+
+  /* Align the community rules icon and text as one RTL row. The previous
+     absolutely positioned pseudo-icon could drift away from wrapped text. */
+  .communityPage > .columns .guidelines { gap: 14px; text-align: right; }
+  .communityPage > .columns .guidelines li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: start;
+    column-gap: 11px;
+    min-height: 0;
+    padding: 0;
+    line-height: 1.8;
+    text-align: right;
+  }
+  .communityPage > .columns .guidelines li::before {
+    position: static;
+    inset: auto;
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    flex: none;
+  }
+  .communityPage > .columns .guidelines li::after { content: none; }
+  .communityPage > .columns .card:last-child { padding: 24px; }
+  .communityPage > .columns .card:last-child .cardHeader { margin-bottom: 20px; }
   
   /* ==========================================================
      21) Members Page
