@@ -1867,6 +1867,82 @@
     color: #1a1a1a;
     transform: translateX(-4px);
   }
+
+  /* New post form */
+  .createForm { position: relative; z-index: 1; display: grid; gap: 24px; padding: clamp(20px, 4vw, 38px); border: 1px solid var(--border-color); border-radius: 26px; background: color-mix(in srgb, var(--bg-card) 92%, transparent); box-shadow: 0 28px 75px -42px rgba(0,0,0,.72); backdrop-filter: blur(18px); }
+  .createForm:focus-within { border-color: rgba(255,215,0,.36); }
+  .roleSection { display: grid; gap: 14px; }
+  .roleSectionHeader strong, .createLabel { display: block; color: var(--text-primary); font-size: 1rem; font-weight: 750; }
+  .hint { margin: 6px 0 0; color: var(--text-secondary); font-size: .88rem; line-height: 1.8; }
+  .roleOptions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .roleCard { position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 96px; padding: 17px; border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-primary); color: var(--text-primary); text-align: right; font: inherit; cursor: pointer; transition: border-color 180ms ease,background 180ms ease,transform 180ms ease; }
+  .roleCard:hover:not(:disabled) { border-color: rgba(255,215,0,.52); transform: translateY(-2px); }
+  .roleCard:focus-visible, .uploadArea:focus-within, .createSubmit:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .roleCardActive { border-color: var(--gold); background: linear-gradient(145deg,rgba(255,215,0,.11),var(--bg-primary) 78%); box-shadow: inset 0 0 0 1px rgba(255,215,0,.18); }
+  .roleCard:disabled { cursor: wait; opacity: .72; }
+  .roleCardIcon, .uploadIcon, .fileItemIcon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--gold); }
+  .roleCardIcon { width: 46px; height: 46px; border: 1px solid rgba(255,215,0,.22); border-radius: 14px; background: rgba(255,215,0,.08); }
+  .roleCardText { display: grid; gap: 4px; min-width: 0; }
+  .roleCardText strong { font-size: 1rem; }
+  .roleCardText span { color: var(--text-secondary); font-size: .8rem; line-height: 1.65; }
+  .roleCardCheck { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; margin-inline-start: auto; border-radius: 50%; background: var(--gold); color: #171717; }
+  .createField { display: grid; gap: 10px; min-width: 0; }
+  .createTextarea { display: block; width: 100%; min-height: 200px; resize: vertical; padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 1rem; line-height: 1.9; transition: border-color 180ms ease,box-shadow 180ms ease; }
+  .createTextarea::placeholder { color: var(--text-muted); opacity: .85; }
+  .createTextarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,215,0,.1); }
+  .createTextarea:disabled { opacity: .65; cursor: not-allowed; }
+  .uploadArea { display: flex; align-items: center; gap: 15px; min-height: 106px; padding: 18px 20px; border: 1px dashed rgba(255,215,0,.42); border-radius: 18px; background: rgba(255,215,0,.035); cursor: pointer; transition: background 180ms ease,border-color 180ms ease; }
+  .uploadArea:hover, .uploadAreaDragging { border-color: var(--gold); background: rgba(255,215,0,.09); }
+  .uploadIcon { width: 48px; height: 48px; border-radius: 15px; background: rgba(255,215,0,.1); }
+  .uploadText { display: grid; gap: 5px; min-width: 0; }
+  .uploadText strong { color: var(--text-primary); font-size: .94rem; }
+  .uploadText span { color: var(--text-secondary); font-size: .82rem; }
+  .fileList { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .fileItem { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-primary); }
+  .fileItemName { min-width: 0; overflow: hidden; color: var(--text-primary); font-size: .85rem; text-overflow: ellipsis; white-space: nowrap; }
+  .fileItemRemove { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-inline-start: auto; flex: 0 0 auto; border: 1px solid var(--border-color); border-radius: 9px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+  .fileItemRemove:hover { border-color: #e47676; color: #e47676; }
+  .createFooter { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid var(--border-color); }
+  .counter { color: var(--text-muted); font-size: .83rem; }
+  .createSubmit { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 14px; background: linear-gradient(135deg,var(--gold),var(--gold-dark)); color: #171717; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 10px 25px -14px var(--gold-glow); transition: transform 180ms ease,opacity 180ms ease,box-shadow 180ms ease; }
+  .createSubmit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px -12px var(--gold-glow); }
+  .createSubmit:disabled { opacity: .54; cursor: not-allowed; box-shadow: none; }
+  .createForm .error { margin: 0; padding: 12px 14px; border: 1px solid rgba(228,118,118,.3); border-radius: 12px; background: rgba(228,118,118,.08); }
+
+  /* Community feed layout and text containment */
+  .communityPage > .hero {
+    min-height: 0;
+    padding: clamp(76px, 10vw, 124px) 24px clamp(54px, 7vw, 82px);
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 215, 0, .075), transparent 62%);
+  }
+  .communityPage > .hero .heroInner { width: min(100%, 820px); }
+  .communityPage > .hero h1 { max-width: 100%; overflow-wrap: anywhere; }
+  .communityPage > .hero p { max-width: 600px; }
+  .columns { width: min(100%, 1320px); grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: clamp(18px, 3vw, 32px); }
+  .main, .side, .feedColumn { min-width: 0; }
+  .feedTabs { width: 100%; justify-content: space-between; }
+  .feedTab { min-width: 0; justify-content: center; }
+  .cardHeader { min-width: 0; }
+  .cardHeader h2 { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+  .roleCards { grid-template-columns: minmax(0, 1fr); }
+  .communityPage > .columns .roleCard { min-width: 0; overflow-wrap: anywhere; }
+  .communityPage > .columns .roleCard h3 { overflow-wrap: anywhere; }
+  .communityPage > .columns .roleCard p,
+  .communityPage > .columns .hint,
+  .communityPage > .columns .guidelines li,
+  .communityPage > .columns .sideNavLink { min-width: 0; overflow-wrap: anywhere; }
+  .guidelines li { padding-inline-start: 4px; }
+  .sideNavLink > span:last-child { min-width: 0; }
+  .sideNavLink { align-items: flex-start; }
+
+  /* Keep writer and reader cards on the community page distinct from the
+     interactive role buttons used in the create-post form. */
+  .communityPage > .columns .roleCard { display: block; min-height: 0; padding: 16px 14px; border: 1px solid var(--border-color); border-radius: 16px; background: rgba(255, 215, 0, .04); color: var(--text-primary); cursor: default; transition: border-color .2s ease, background .2s ease; }
+  .communityPage > .columns .roleCard:hover { border-color: rgba(255, 215, 0, .35); background: rgba(255, 215, 0, .08); transform: none; }
+  .communityPage > .columns .roleCard h3 { margin: 0 0 6px; color: var(--gold); font-family: 'Amiri', serif; font-size: .95rem; }
+  .communityPage > .columns .roleCard p { margin: 0; color: var(--text-secondary); font-size: .82rem; line-height: 1.75; }
+  .createForm .roleCard { display: flex; min-height: 96px; padding: 17px; border-radius: 18px; background: var(--bg-primary); color: var(--text-primary); cursor: pointer; }
+  .createForm .roleCardActive { border-color: var(--gold); background: linear-gradient(145deg, rgba(255,215,0,.11), var(--bg-primary) 78%); }
   
   /* ==========================================================
      21) Members Page
@@ -2220,6 +2296,30 @@
       gap: 10px;
     }
   }
+
+  @media (max-width: 900px) {
+    .columns { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+    .side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .side > .card { min-width: 0; }
+  }
+
+  @media (max-width: 640px) {
+    .communityPage > .hero { padding: 64px 18px 46px; }
+    .communityPage > .hero .heroInner { gap: 15px; }
+    .communityPage > .hero h1 { font-size: clamp(1.8rem, 8vw, 2.25rem); }
+    .columns { width: 100%; padding: 18px 14px 48px; gap: 18px; }
+    .side { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .feedTabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 5px; }
+    .feedTab { gap: 5px; padding: 10px 5px; font-size: 11.5px; white-space: normal; line-height: 1.35; }
+    .cardHeader { align-items: flex-start; gap: 10px; }
+    .cardHeader h2 { font-size: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .communityPage > .hero .bgOrb,
+    .communityPage > .hero .gridOverlay,
+    .communityPage > .hero .shape { animation: none; }
+  }
   
   @media (max-width: 560px) {
     .shell {
@@ -2272,6 +2372,13 @@
     .writeInviteArrow {
       align-self: flex-end;
     }
+    .createForm { gap: 20px; padding: 18px 14px; border-radius: 20px; }
+    .roleOptions { grid-template-columns: 1fr; }
+    .roleCard { min-height: 82px; padding: 14px; }
+    .createTextarea { min-height: 170px; padding: 15px; }
+    .uploadArea { align-items: flex-start; padding: 15px; }
+    .createFooter { align-items: stretch; flex-direction: column; }
+    .createSubmit { width: 100%; }
   }
   
   /* ==========================================================
